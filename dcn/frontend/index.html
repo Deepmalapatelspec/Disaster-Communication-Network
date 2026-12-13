@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCN Base Station Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Disaster Communication Network</p>
+      <h1>Base Station Dashboard</h1>
+    </div>
+    <div class="topbar-actions">
+      <p id="backend-status" class="status-pill" aria-live="polite">Checking backend…</p>
+      <button id="refresh-btn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="banner" class="banner" hidden></section>
+
+    <section class="summary" aria-label="Message summary">
+      <article class="stat">
+        <p class="stat-label">Total saved</p>
+        <p id="stat-total" class="stat-value">—</p>
+      </article>
+      <article class="stat stat-critical">
+        <p class="stat-label">Critical</p>
+        <p id="stat-critical" class="stat-value">—</p>
+      </article>
+      <article class="stat stat-sos">
+        <p class="stat-label">SOS flagged</p>
+        <p id="stat-sos" class="stat-value">—</p>
+      </article>
+      <article class="stat">
+        <p class="stat-label">Shown in list</p>
+        <p id="stat-shown" class="stat-value">—</p>
+      </article>
+    </section>
+
+    <section class="layout">
+      <form id="message-form" class="panel">
+        <h2>Submit emergency message</h2>
+        <p class="hint">Sends to the existing <code>POST /api/v1/ingress/packet</code> API. Duplicate packets are discarded, not stored twice.</p>
+
+        <label for="sender_id">Sender ID</label>
+        <input id="sender_id" name="sender_id" type="text" required maxlength="64" placeholder="NODE_A8F4" autocomplete="off">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required rows="4" placeholder="Describe the emergency"></textarea>
+
+        <div class="row">
+          <div>
+            <label for="latitude">Latitude (optional)</label>
+            <input id="latitude" name="latitude" type="number" step="any" placeholder="21.1901">
+          </div>
+          <div>
+            <label for="longitude">Longitude (optional)</label>
+            <input id="longitude" name="longitude" type="number" step="any" placeholder="81.2862">
+          </div>
+        </div>
+
+        <label class="checkbox">
+          <input id="is_sos_button" name="is_sos_button" type="checkbox">
+          SOS button triggered
+        </label>
+
+        <button id="submit-btn" type="submit">Send to gateway</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Saved messages</h2>
+          <p id="list-meta" class="hint">Waiting for data…</p>
+        <div class="priority-filters legend" aria-label="Filter messages by priority">
+  <button type="button" class="filter-btn active" data-priority="ALL">All Messages</button>
+  <button type="button" class="filter-btn" data-priority="CRITICAL">CRITICAL</button>
+  <button type="button" class="filter-btn" data-priority="HIGH">HIGH</button>
+  <button type="button" class="filter-btn" data-priority="MEDIUM">MEDIUM</button>
+  <button type="button" class="filter-btn" data-priority="LOW">LOW</button>
+</div>
+
+<div id="message-list" class="message-list"></div> </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
